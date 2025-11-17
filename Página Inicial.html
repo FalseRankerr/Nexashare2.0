@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <!-- Meta tags Obrigatórias -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <!-- Estilos do site (inclui suporte a modo escuro) -->
+  <link rel="stylesheet" href="ldpg.css">
+      <!-- Pequeno CSS para alinhar a navbar: logo à esquerda, itens à direita -->
+      <style>
+        /* Escopo apenas para a navbar da página. Suporta .container e .container-fluid */
+        nav.navbar .container,
+        nav.navbar .container-fluid {
+          display: flex;
+          align-items: center;
+          justify-content: space-between; /* empurra brand para a esquerda e o resto para a direita */
+          padding-left: 0; /* sem espaçamento para que o brand fique mais à esquerda */
+          padding-right: 0; /* sem espaçamento para que os itens fiquem mais à direita */
+        }
+
+        /* Garante que os itens de navegação fiquem encostados à direita */
+        nav.navbar .navbar-nav {
+          margin-left: auto;
+          margin-right: 0.5rem; /* pequeno espaçamento do canto direito */
+        }
+
+        /* Ajuste leve na logo para não ficar grande demais e ficar mais à esquerda */
+        nav.navbar .navbar-brand {
+          margin-left: 0.5rem;
+        }
+        nav.navbar .navbar-brand img {
+          /* iguala o tamanho ao usado em calculadora (ldpg.css: header .logo img = 83px desktop) */
+          max-height: 83px;
+          height: auto;
+          width: auto;
+          display: block;
+        }
+
+        /* Em mobile, deixa o botão toggler no fim (direita) e mantém layout padrão */
+        @media (max-width: 991px) {
+          nav.navbar .container {
+            justify-content: space-between;
+          }
+          /* em telas menores, reduzir o tamanho da logo para combinar com a calculadora */
+          nav.navbar .navbar-brand img { max-height: 48px; }
+        }
+  /* reduzir padding vertical da navbar para torná-la mais compacta (mantendo logo) */
+  nav.navbar { padding-top: 2px !important; padding-bottom: 2px !important; }
+
+  /* compactar espaçamento dos links da navbar sem alterar a logo */
+  .navbar-nav .nav-link { padding: .25rem .5rem !important; line-height: 1 !important; }
+
+  /* NAVBAR CORES E ALINHAMENTO ESPECÍFICOS PARA ESTA PÁGINA */
+  /* LIGHT MODE: navbar branca (normal) */
+  nav.navbar {
+    background: #ffffff !important;
+    color: #0b2240;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* DARK MODE: usar degradê escuro quando body.modo-escuro estiver ativo */
+  body.modo-escuro nav.navbar {
+    background: linear-gradient(90deg, #071221, #0a1624) !important;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* forçar cor dos links por modo e empurrá-los um pouco para baixo para alinhamento */
+  nav.navbar .navbar-nav .nav-link {
+    color: #0b2240 !important;
+    margin-top: 6px; /* alinha verticalmente com a logo */
+  }
+  body.modo-escuro nav.navbar .navbar-nav .nav-link { color: #ffffff !important; }
+
+  /* garantir que o brand não ganhe padding extra de bootstrap */
+  .navbar-brand { padding-top: 0 !important; padding-bottom: 0 !important; }
+      </style>
+    <title>NexaShare</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+  <a class="navbar-brand" href="Página Inicial.html"><img src="./img/nexalogo.png" alt="Nexa logo"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#conteudoNavbarSuportado" aria-controls="conteudoNavbarSuportado" aria-expanded="false" aria-label="Alterna navegação">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <div class="collapse navbar-collapse" id="conteudoNavbarSuportado">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item active">
+              <a class="nav-link" href="Página Inicial.html">Home <span class="sr-only">(página atual)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="calculadora.html">Calculadora</a>
+            </li>
+             <li class="nav-item">
+              <a class="nav-link" href="Materiais.html">Materiais</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="cadastro.html">Cadastre-se</a>
+            </li>
+            <li class="nav-item" id="greeting-item">
+              <a class="nav-link" id="user-greeting" href="#" style="display:inline-block;"></a>
+            </li>
+            <li class="nav-item">
+              <!-- Botão de tema alinhado ao header (mesmo estilo do login/cadastro) -->
+              <button id="botao-tema" class="theme-toggle">🌙</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+<div id="carouselExampleFade" class="carousel slide carousel-fade" data-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <a href="Materiais.html"><img class="d-block w-100" src="./img/Materiais.jpeg" alt="Materiais"></a>
+    </div>
+    <div class="carousel-item">
+      <a href="calculadora.html"><img class="d-block w-100" src="./img/Calculadora.jpeg" alt="Calculadora"></a>
+    </div>
+  </div>
+  <a class="carousel-control-prev" href="#carouselExampleFade" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="sr-only">Anterior</span>
+  </a>
+  <a class="carousel-control-next" href="#carouselExampleFade" role="button" data-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="sr-only">Próximo</span>
+  </a>
+</div>
+<section>
+
+
+</section>
+      <!-- JavaScript (Opcional) -->
+      <!-- jQuery primeiro, depois Popper.js, depois Bootstrap JS -->
+      <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+      <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+      <!-- Script da aplicação: saudação/tema/calculadora -->
+      <script src="script.js"></script>
+    </body>
+  </html>

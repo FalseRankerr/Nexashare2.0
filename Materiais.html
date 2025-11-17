@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Materiais</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <!-- Site styles (shared) -->
+  <link rel="stylesheet" href="ldpg.css">
+    <style>
+      /* Navbar styles copied from Página Inicial to keep header identical */
+      nav.navbar .container,
+      nav.navbar .container-fluid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* empurra brand para a esquerda e o resto para a direita */
+        padding-left: 0; /* sem espaçamento para que o brand fique mais à esquerda */
+        padding-right: 0; /* sem espaçamento para que os itens fiquem mais à direita */
+      }
+
+      nav.navbar .navbar-nav {
+        margin-left: auto;
+        margin-right: 0.5rem; /* pequeno espaçamento do canto direito */
+      }
+
+      nav.navbar .navbar-brand { margin-left: 0.5rem; }
+      nav.navbar .navbar-brand img {
+        max-height: 83px;
+        height: auto;
+        width: auto;
+        display: block;
+      }
+
+      @media (max-width: 991px) {
+        nav.navbar .container { justify-content: space-between; }
+        nav.navbar .navbar-brand img { max-height: 48px; }
+      }
+
+      /* reduzir padding vertical da navbar para torná-la mais compacta (mantendo logo) */
+      nav.navbar { padding-top: 2px !important; padding-bottom: 2px !important; }
+
+      /* compactar espaçamento dos links da navbar sem alterar a logo */
+      .navbar-nav .nav-link { padding: .25rem .5rem !important; line-height: 1 !important; }
+
+      /* NAVBAR CORES E ALINHAMENTO: branco no modo claro, preto no modo escuro */
+      nav.navbar {
+        background: #ffffff !important;
+        color: #0b2240;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+      }
+      body.modo-escuro nav.navbar {
+        background: linear-gradient(90deg, #071221, #0a1624) !important;
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      nav.navbar .navbar-nav .nav-link { color: #0b2240 !important; margin-top: 6px; }
+      body.modo-escuro nav.navbar .navbar-nav .nav-link { color: #ffffff !important; }
+
+  /* ---- material page styles (kept minimal) ---- */
+  /* prevent global `header` rules from coloring this section */
+  .materials-header { padding: 28px 0; background: transparent; color: inherit; }
+  body.modo-escuro .materials-header { background: transparent; color: inherit; }
+  .materials-nav { margin-bottom: 18px; }
+  .material-section { padding: 36px 0; border-bottom: none; }
+      .material-section .thumb { max-height: 220px; object-fit: cover; border-radius: 8px; }
+      .resource-list { list-style: none; padding-left: 0; }
+      .resource-list li { padding: 8px 0; border-bottom: 1px dashed #eee; }
+      .back-top { margin-top: 18px; }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar (padrão compartilhado) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="Página Inicial.html"><img src="./img/nexalogo.png" alt="Nexa logo"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#conteudoNavbarSuportado" aria-controls="conteudoNavbarSuportado" aria-expanded="false" aria-label="Alterna navegação">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="conteudoNavbarSuportado">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item active">
+              <a class="nav-link" href="Página Inicial.html">Home <span class="sr-only">(página atual)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="calculadora.html">Calculadora</a>
+            </li>
+             <li class="nav-item">
+              <a class="nav-link" href="Materiais.html">Materiais</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="cadastro.html">Cadastre-se</a>
+            </li>
+            <li class="nav-item" id="greeting-item">
+              <a class="nav-link" id="user-greeting" href="#" style="display:inline-block;"></a>
+            </li>
+            <li class="nav-item">
+              <button id="botao-tema" class="theme-toggle">🌙</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <header class="materials-header text-center">
+        <h2>Materiais</h2>
+        <p class="text-muted">Escolha uma área para ver materiais e recursos organizados.</p>
+      </header>
+
+      <!-- Sumário / âncoras -->
+      <nav class="materials-nav text-center mb-4">
+        <a href="#portugues" class="btn btn-outline-primary mx-1">Português</a>
+        <a href="#matematica" class="btn btn-outline-primary mx-1">Matemática</a>
+        <a href="#historia" class="btn btn-outline-primary mx-1">História</a>
+      </nav>
+
+      <!-- Seção: Português -->
+      <section id="portugues" class="material-section">
+        <div class="row align-items-center">
+          <div class="col-md-4 text-center">
+            <img src="./img/Portugues.jpeg" alt="Português" class="img-fluid thumb">
+          </div>
+          <div class="col-md-8">
+            <h3>Português</h3>
+            <p>Materiais focados em interpretação de texto, gramática, análise literária e exercícios de vestibular. Ideal para treinar leitura crítica e redação.</p>
+
+            <h5>Recursos</h5>
+            <ul class="resource-list">
+              <li>
+                <strong>Apostila: Língua Portuguesa (PDF)</strong> — <a href="assets/pdfs/Lingua-Portuguesa-GRAFICA-Texto.pdf" target="_blank">Abrir</a> • <a href="assets/pdfs/Lingua-Portuguesa-GRAFICA-Texto.pdf" download>Baixar PDF</a>
+              </li>
+              <li>
+                <strong>Portal: Técnicas de Redação (TodaMatéria)</strong> — <a href="https://www.todamateria.com.br/redacao/" target="_blank">Abrir</a>
+              </li>
+              <li>
+                <strong>Leitura complementar: Língua Portuguesa (Wikipédia)</strong> — <a href="https://pt.wikipedia.org/wiki/L%C3%ADngua_portuguesa" target="_blank">Abrir</a>
+              </li>
+            </ul>
+
+            <div class="mt-3">
+              <a class="btn btn-primary" href="assets/pdfs/Lingua-Portuguesa-GRAFICA-Texto.pdf" target="_blank">Abrir material completo (PDF)</a>
+              <a class="btn btn-outline-secondary ml-2" href="assets/pdfs/Lingua-Portuguesa-GRAFICA-Texto.pdf" download>Baixar pacote (PDF)</a>
+            </div>
+          </div>
+        </div>
+        <div class="back-top text-right"><a href="#top">Voltar ao topo ↑</a></div>
+      </section>
+
+      <!-- Seção: Matemática -->
+      <section id="matematica" class="material-section">
+        <div class="row align-items-center">
+          <div class="col-md-4 order-md-2 text-center">
+            <img src="./img/Matematica.jpeg" alt="Matemática" class="img-fluid thumb">
+          </div>
+          <div class="col-md-8 order-md-1">
+            <h3>Matemática</h3>
+            <p>Conteúdos de álgebra, geometria, funções e cálculo básico voltados para vestibulares. Inclui estratégias de resolução e listas de exercícios comentados.</p>
+
+            <h5>Recursos</h5>
+            <ul class="resource-list">
+              <li>
+                <strong>Livro: Matemática Básica I (PDF)</strong> — <a href="assets/pdfs/Matemática Básica I-Livro.pdf" target="_blank">Abrir</a> • <a href="assets/pdfs/Matemática Básica I-Livro.pdf" download>Baixar PDF</a>
+              </li>
+              <li>
+                <strong>Conceitos e exercícios (TodaMatéria)</strong> — <a href="https://www.todamateria.com.br/algebra/" target="_blank">Abrir</a>
+              </li>
+              <li>
+                <strong>Leitura complementar: Matemática (Wikipédia)</strong> — <a href="https://pt.wikipedia.org/wiki/Matem%C3%A1tica" target="_blank">Abrir</a>
+              </li>
+            </ul>
+
+            <div class="mt-3">
+              <a class="btn btn-primary" href="assets/pdfs/Matemática Básica I-Livro.pdf" target="_blank">Abrir material completo (PDF)</a>
+              <a class="btn btn-outline-secondary ml-2" href="assets/pdfs/Matemática Básica I-Livro.pdf" download>Baixar pacote (PDF)</a>
+            </div>
+          </div>
+        </div>
+        <div class="back-top text-right"><a href="#top">Voltar ao topo ↑</a></div>
+      </section>
+
+      <!-- Seção: História -->
+      <section id="historia" class="material-section">
+        <div class="row align-items-center">
+          <div class="col-md-4 text-center">
+            <img src="./img/Historia.jpeg" alt="História" class="img-fluid thumb">
+          </div>
+          <div class="col-md-8">
+            <h3>História</h3>
+            <p>Documentos e resumos de períodos históricos, contextualizações, mapas mentais e questões comentadas que ajudam a conectar teoria e prática em provas.</p>
+
+            <h5>Recursos</h5>
+            <ul class="resource-list">
+              <li>
+                <strong>Apostila: História (PDF)</strong> — <a href="assets/pdfs/Historia.pdf" target="_blank">Abrir</a> • <a href="assets/pdfs/Historia.pdf" download>Baixar PDF</a>
+              </li>
+              <li>
+                <strong>Períodos e resumos (TodaMatéria)</strong> — <a href="https://www.todamateria.com.br/historia/" target="_blank">Abrir</a>
+              </li>
+              <li>
+                <strong>Leitura complementar: História (Wikipédia)</strong> — <a href="https://pt.wikipedia.org/wiki/Hist%C3%B3ria" target="_blank">Abrir</a>
+              </li>
+            </ul>
+
+            <div class="mt-3">
+              <a class="btn btn-primary" href="assets/pdfs/Historia.pdf" target="_blank">Abrir material completo (PDF)</a>
+              <a class="btn btn-outline-secondary ml-2" href="assets/pdfs/Historia.pdf" download>Baixar pacote (PDF)</a>
+            </div>
+          </div>
+        </div>
+        <div class="back-top text-right"><a href="#top">Voltar ao topo ↑</a></div>
+      </section>
+
+      <footer class="text-center py-4">
+        <p class="text-muted">©️ 2025 Nexashare</p>
+      </footer>
+    </div>
+
+    <!-- JavaScript (Opcional) -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+
+

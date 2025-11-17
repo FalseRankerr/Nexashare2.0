@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaShare</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fonte personalizada para a página de login -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Aplica a fonte Inter apenas nesta página (mantém consistência com o restante) */
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+    input, button, .caixa-login { font-family: inherit; }
+  </style>
+</head>
+
+<body>
+  <button id="botao-tema">🌙</button>
+  
+  <div class="logotipo">
+    <img src="img/nexalogo.png" alt="Logo">
+  </div>
+
+  <div class="caixa-login">
+    <img src="img/nexalogo.png" alt="Logo" class="logotipo-pequeno">
+    <h2>Login</h2>
+  <input type="email" placeholder="Digite seu e-mail" id="email-login" required>
+    <div class="erro" id="erro-email"></div>
+    <input type="password" placeholder="Enter Password" id="senha-login">
+    <div class="erro" id="erro-senha"></div>
+    <a href="recuperar-senha.html">Esqueceu a senha?</a>
+  <button class="botao-entrar" href="Página Inicial.html" id="btn-login">Login</button>
+  <a href="cadastro.html" class="botao-registrar">Registre-se</a>
+  </div>
+
+  <script>
+    var botaoTema = document.getElementById('botao-tema');
+    var corpo = document.body;
+    var emailLogin = document.getElementById('email-login');
+    var senhaLogin = document.getElementById('senha-login');
+    var btnLogin = document.getElementById('btn-login');
+
+    if(localStorage.getItem('tema') == 'escuro') {
+      corpo.classList.add('modo-escuro');
+      botaoTema.textContent = '\u2600\ufe0f';
+    }
+
+    botaoTema.onclick = function() {
+      corpo.classList.toggle('modo-escuro');
+      if(corpo.classList.contains('modo-escuro')) {
+        botaoTema.textContent = '\u2600\ufe0f';
+        localStorage.setItem('tema', 'escuro');
+      } else {
+        botaoTema.textContent = '\ud83c\udf19';
+        localStorage.setItem('tema', 'claro');
+      }
+    }
+
+    function validarEmail(email) {
+      var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+
+    emailLogin.addEventListener('keypress', function(e) {
+      if(e.key == 'Enter') {
+        btnLogin.click();
+      }
+    });
+
+    senhaLogin.addEventListener('keypress', function(e) {
+      if(e.key == 'Enter') {
+        btnLogin.click();
+      }
+    });
+
+    // Redireciona para "Página Inicial.html" ao clicar em Login após validações simples
+    btnLogin.addEventListener('click', function() {
+      // limpa mensagens anteriores
+      var erroEmail = document.getElementById('erro-email');
+      var erroSenha = document.getElementById('erro-senha');
+      if (erroEmail) erroEmail.textContent = '';
+      if (erroSenha) erroSenha.textContent = '';
+
+      // Valida email
+      if (!validarEmail(emailLogin.value)) {
+        if (erroEmail) erroEmail.textContent = 'Email inválido';
+        return;
+      }
+
+      // Valida senha simples (não vazia)
+      if (!senhaLogin.value || senhaLogin.value.trim() === '') {
+        if (erroSenha) erroSenha.textContent = 'Senha obrigatória';
+        return;
+      }
+      // Verifica se existe um usuário cadastrado e valida credenciais
+      var reg = null;
+      try { reg = JSON.parse(localStorage.getItem('nexa_registered')); } catch(e) { reg = null; }
+
+      var nomeParaMostrar = null;
+      if (reg && reg.email) {
+        // existe cadastro: exige que email e senha batam
+        if (reg.email.toLowerCase() === emailLogin.value.toLowerCase() && reg.password === senhaLogin.value) {
+          nomeParaMostrar = reg.username || reg.name || emailLogin.value.split('@')[0];
+        } else {
+          if (erroSenha) erroSenha.textContent = 'Credenciais não conferem. Cadastre-se ou verifique.';
+          return;
+        }
+      } else {
+        // sem cadastro salvo: não permite login — pede para cadastrar
+        if (erroSenha) erroSenha.textContent = 'Usuário não cadastrado. Por favor, faça o cadastro.';
+        return;
+      }
+
+      // Marca usuário como logado no localStorage
+      try {
+        localStorage.setItem('nexa_logged_in', JSON.stringify({ username: (reg && reg.username) ? reg.username : nomeParaMostrar, name: nomeParaMostrar, email: emailLogin.value }));
+      } catch(e) {}
+
+      // Se passou nas validações, redireciona
+      window.location.href = 'Página Inicial.html';
+    });
+  </script>
+</body>
+</html>
